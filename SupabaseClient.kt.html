@@ -1,0 +1,46 @@
+<html>
+<head>
+<title>SupabaseClient.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+SupabaseClient.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">remote</span>
+
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">BuildConfig</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">SupabaseClient</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">createSupabaseClient</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">auth</span><span class="s2">.</span><span class="s1">Auth</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">postgrest</span><span class="s2">.</span><span class="s1">Postgrest</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">realtime</span><span class="s2">.</span><span class="s1">Realtime</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">storage</span><span class="s2">.</span><span class="s1">Storage</span>
+<span class="s1">import javax</span><span class="s2">.</span><span class="s1">inject</span><span class="s2">.</span><span class="s1">Inject</span>
+<span class="s1">import javax</span><span class="s2">.</span><span class="s1">inject</span><span class="s2">.</span><span class="s1">Singleton</span>
+
+<span class="s1">@Singleton</span>
+<span class="s0">class </span><span class="s1">SupabaseClientProvider @Inject constructor</span><span class="s2">() {</span>
+    
+    <span class="s0">val </span><span class="s1">client: SupabaseClient by lazy </span><span class="s2">{</span>
+        <span class="s1">createSupabaseClient</span><span class="s2">(</span>
+            <span class="s1">supabaseUrl </span><span class="s2">= </span><span class="s1">BuildConfig</span><span class="s2">.</span><span class="s1">SUPABASE_URL</span><span class="s2">,</span>
+            <span class="s1">supabaseKey </span><span class="s2">= </span><span class="s1">BuildConfig</span><span class="s2">.</span><span class="s1">SUPABASE_ANON_KEY</span>
+        <span class="s2">) {</span>
+            <span class="s1">install</span><span class="s2">(</span><span class="s1">Auth</span><span class="s2">)</span>
+            <span class="s1">install</span><span class="s2">(</span><span class="s1">Postgrest</span><span class="s2">)</span>
+            <span class="s1">install</span><span class="s2">(</span><span class="s1">Realtime</span><span class="s2">)</span>
+            <span class="s1">install</span><span class="s2">(</span><span class="s1">Storage</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

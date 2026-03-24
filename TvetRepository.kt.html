@@ -1,0 +1,159 @@
+<html>
+<head>
+<title>TvetRepository.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+TvetRepository.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">repository</span>
+
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">model</span><span class="s2">.*</span>
+<span class="s1">import com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">remote</span><span class="s2">.</span><span class="s1">SupabaseClientProvider</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">postgrest</span><span class="s2">.</span><span class="s1">from</span>
+<span class="s1">import io</span><span class="s2">.</span><span class="s1">github</span><span class="s2">.</span><span class="s1">jan</span><span class="s2">.</span><span class="s1">supabase</span><span class="s2">.</span><span class="s1">postgrest</span><span class="s2">.</span><span class="s1">query</span><span class="s2">.</span><span class="s1">Columns</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">Dispatchers</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">coroutines</span><span class="s2">.</span><span class="s1">withContext</span>
+<span class="s1">import javax</span><span class="s2">.</span><span class="s1">inject</span><span class="s2">.</span><span class="s1">Inject</span>
+<span class="s1">import javax</span><span class="s2">.</span><span class="s1">inject</span><span class="s2">.</span><span class="s1">Singleton</span>
+
+<span class="s1">sealed </span><span class="s0">class </span><span class="s1">DataResult</span><span class="s2">&lt;</span><span class="s1">out T</span><span class="s2">&gt; {</span>
+    <span class="s1">data </span><span class="s0">class </span><span class="s1">Success</span><span class="s2">&lt;</span><span class="s1">T</span><span class="s2">&gt;(</span><span class="s0">val </span><span class="s1">data: T</span><span class="s2">) </span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">T</span><span class="s2">&gt;()</span>
+    <span class="s1">data </span><span class="s0">class </span><span class="s1">Error</span><span class="s2">(</span><span class="s0">val </span><span class="s1">message: String</span><span class="s2">) </span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">Nothing</span><span class="s2">&gt;()</span>
+    <span class="s0">object </span><span class="s1">Loading : DataResult</span><span class="s2">&lt;</span><span class="s1">Nothing</span><span class="s2">&gt;()</span>
+<span class="s2">}</span>
+
+<span class="s1">@Singleton</span>
+<span class="s0">class </span><span class="s1">TvetRepository @Inject constructor</span><span class="s2">(</span>
+    <span class="s1">private </span><span class="s0">val </span><span class="s1">supabaseProvider: SupabaseClientProvider</span><span class="s2">,</span>
+    <span class="s1">private </span><span class="s0">val </span><span class="s1">authRepository: AuthRepository</span>
+<span class="s2">) {</span>
+    <span class="s1">private </span><span class="s0">val </span><span class="s1">client </span><span class="s2">= </span><span class="s1">supabaseProvider</span><span class="s2">.</span><span class="s1">client</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getDepartments</span><span class="s2">()</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Department</span><span class="s2">&gt;&gt; = </span><span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">{</span>
+            <span class="s0">val </span><span class="s1">departments </span><span class="s2">= </span><span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;departments&quot;</span><span class="s2">)</span>
+                <span class="s2">.</span><span class="s1">select</span><span class="s2">()</span>
+                <span class="s2">.</span><span class="s1">decodeList</span><span class="s2">&lt;</span><span class="s1">Department</span><span class="s2">&gt;()</span>
+                <span class="s2">.</span><span class="s1">sortedBy </span><span class="s2">{ </span><span class="s1">it</span><span class="s2">.</span><span class="s1">orderIndex </span><span class="s2">}</span>
+            <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">departments</span><span class="s2">)</span>
+        <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+            <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to load departments&quot;</span><span class="s2">)</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getCoursesByDepartment</span><span class="s2">(</span><span class="s1">departmentId: String</span><span class="s2">)</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Course</span><span class="s2">&gt;&gt; = </span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">courses </span><span class="s2">= </span><span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;courses&quot;</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">select </span><span class="s2">{</span>
+                        <span class="s1">filter </span><span class="s2">{</span>
+                            <span class="s1">eq</span><span class="s2">(</span><span class="s3">&quot;department_id&quot;</span><span class="s2">, </span><span class="s1">departmentId</span><span class="s2">)</span>
+                        <span class="s2">}</span>
+                    <span class="s2">}</span>
+                    <span class="s2">.</span><span class="s1">decodeList</span><span class="s2">&lt;</span><span class="s1">Course</span><span class="s2">&gt;()</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">courses</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to load courses&quot;</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getResourcesByCourse</span><span class="s2">(</span><span class="s1">courseId: String</span><span class="s2">)</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Resource</span><span class="s2">&gt;&gt; = </span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">resources </span><span class="s2">= </span><span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;resources&quot;</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">select </span><span class="s2">{</span>
+                        <span class="s1">filter </span><span class="s2">{</span>
+                            <span class="s1">eq</span><span class="s2">(</span><span class="s3">&quot;course_id&quot;</span><span class="s2">, </span><span class="s1">courseId</span><span class="s2">)</span>
+                        <span class="s2">}</span>
+                    <span class="s2">}</span>
+                    <span class="s2">.</span><span class="s1">decodeList</span><span class="s2">&lt;</span><span class="s1">Resource</span><span class="s2">&gt;()</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">resources</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to load resources&quot;</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">getSavedCourses</span><span class="s2">()</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">SavedCourse</span><span class="s2">&gt;&gt; = </span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">userId </span><span class="s2">= </span><span class="s1">authRepository</span><span class="s2">.</span><span class="s1">getCurrentUser</span><span class="s2">()</span><span class="s1">?</span><span class="s2">.</span><span class="s1">id </span>
+                    <span class="s1">?: </span><span class="s0">return</span><span class="s1">@withContext DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s3">&quot;User not authenticated&quot;</span><span class="s2">)</span>
+                
+                <span class="s0">val </span><span class="s1">savedCourses </span><span class="s2">= </span><span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;saved_courses&quot;</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">select </span><span class="s2">{</span>
+                        <span class="s1">filter </span><span class="s2">{</span>
+                            <span class="s1">eq</span><span class="s2">(</span><span class="s3">&quot;user_id&quot;</span><span class="s2">, </span><span class="s1">userId</span><span class="s2">)</span>
+                        <span class="s2">}</span>
+                    <span class="s2">}</span>
+                    <span class="s2">.</span><span class="s1">decodeList</span><span class="s2">&lt;</span><span class="s1">SavedCourse</span><span class="s2">&gt;()</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">savedCourses</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to load saved courses&quot;</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">saveCourse</span><span class="s2">(</span><span class="s1">courseId: String</span><span class="s2">)</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">Unit</span><span class="s2">&gt; = </span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">userId </span><span class="s2">= </span><span class="s1">authRepository</span><span class="s2">.</span><span class="s1">getCurrentUser</span><span class="s2">()</span><span class="s1">?</span><span class="s2">.</span><span class="s1">id </span>
+                    <span class="s1">?: </span><span class="s0">return</span><span class="s1">@withContext DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s3">&quot;User not authenticated&quot;</span><span class="s2">)</span>
+                
+                <span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;saved_courses&quot;</span><span class="s2">).</span><span class="s1">insert</span><span class="s2">(</span>
+                    <span class="s1">mapOf</span><span class="s2">(</span>
+                        <span class="s3">&quot;user_id&quot; </span><span class="s1">to userId</span><span class="s2">,</span>
+                        <span class="s3">&quot;course_id&quot; </span><span class="s1">to courseId</span>
+                    <span class="s2">)</span>
+                <span class="s2">)</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">Unit</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to save course&quot;</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">unsaveCourse</span><span class="s2">(</span><span class="s1">courseId: String</span><span class="s2">)</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">Unit</span><span class="s2">&gt; = </span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">userId </span><span class="s2">= </span><span class="s1">authRepository</span><span class="s2">.</span><span class="s1">getCurrentUser</span><span class="s2">()</span><span class="s1">?</span><span class="s2">.</span><span class="s1">id </span>
+                    <span class="s1">?: </span><span class="s0">return</span><span class="s1">@withContext DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s3">&quot;User not authenticated&quot;</span><span class="s2">)</span>
+                
+                <span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;saved_courses&quot;</span><span class="s2">).</span><span class="s1">delete </span><span class="s2">{</span>
+                    <span class="s1">filter </span><span class="s2">{</span>
+                        <span class="s1">eq</span><span class="s2">(</span><span class="s3">&quot;user_id&quot;</span><span class="s2">, </span><span class="s1">userId</span><span class="s2">)</span>
+                        <span class="s1">eq</span><span class="s2">(</span><span class="s3">&quot;course_id&quot;</span><span class="s2">, </span><span class="s1">courseId</span><span class="s2">)</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">Unit</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to unsave course&quot;</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    
+    <span class="s1">suspend </span><span class="s0">fun </span><span class="s1">searchCourses</span><span class="s2">(</span><span class="s1">query: String</span><span class="s2">)</span><span class="s1">: DataResult</span><span class="s2">&lt;</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Course</span><span class="s2">&gt;&gt; = </span>
+        <span class="s1">withContext</span><span class="s2">(</span><span class="s1">Dispatchers</span><span class="s2">.</span><span class="s1">IO</span><span class="s2">) {</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s0">val </span><span class="s1">courses </span><span class="s2">= </span><span class="s1">client</span><span class="s2">.</span><span class="s1">from</span><span class="s2">(</span><span class="s3">&quot;courses&quot;</span><span class="s2">)</span>
+                    <span class="s2">.</span><span class="s1">select </span><span class="s2">{</span>
+                        <span class="s1">filter </span><span class="s2">{</span>
+                            <span class="s1">ilike</span><span class="s2">(</span><span class="s3">&quot;title&quot;</span><span class="s2">, </span><span class="s3">&quot;%</span><span class="s0">$</span><span class="s1">query</span><span class="s3">%&quot;</span><span class="s2">)</span>
+                        <span class="s2">}</span>
+                    <span class="s2">}</span>
+                    <span class="s2">.</span><span class="s1">decodeList</span><span class="s2">&lt;</span><span class="s1">Course</span><span class="s2">&gt;()</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Success</span><span class="s2">(</span><span class="s1">courses</span><span class="s2">)</span>
+            <span class="s2">} </span><span class="s1">catch </span><span class="s2">(</span><span class="s1">e: Exception</span><span class="s2">) {</span>
+                <span class="s1">DataResult</span><span class="s2">.</span><span class="s1">Error</span><span class="s2">(</span><span class="s1">e</span><span class="s2">.</span><span class="s1">message ?: </span><span class="s3">&quot;Failed to search courses&quot;</span><span class="s2">)</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

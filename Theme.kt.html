@@ -1,0 +1,100 @@
+<html>
+<head>
+<title>Theme.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Theme.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">theme</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">app</span><span class="s2">.</span><span class="s1">Activity</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">foundation</span><span class="s2">.</span><span class="s1">isSystemInDarkTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">MaterialTheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">darkColorScheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">material3</span><span class="s2">.</span><span class="s1">lightColorScheme</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">Composable</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">runtime</span><span class="s2">.</span><span class="s1">SideEffect</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">graphics</span><span class="s2">.</span><span class="s1">toArgb</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">compose</span><span class="s2">.</span><span class="s1">ui</span><span class="s2">.</span><span class="s1">platform</span><span class="s2">.</span><span class="s1">LocalView</span>
+<span class="s1">import androidx</span><span class="s2">.</span><span class="s1">core</span><span class="s2">.</span><span class="s1">view</span><span class="s2">.</span><span class="s1">WindowCompat</span>
+
+<span class="s1">private </span><span class="s0">val </span><span class="s1">LightColorScheme </span><span class="s2">= </span><span class="s1">lightColorScheme</span><span class="s2">(</span>
+    <span class="s1">primary </span><span class="s2">= </span><span class="s1">AmberPrimary</span><span class="s2">,</span>
+    <span class="s1">onPrimary </span><span class="s2">= </span><span class="s1">White</span><span class="s2">,</span>
+    <span class="s1">primaryContainer </span><span class="s2">= </span><span class="s1">AmberLight</span><span class="s2">,</span>
+    <span class="s1">onPrimaryContainer </span><span class="s2">= </span><span class="s1">AmberDark</span><span class="s2">,</span>
+    
+    <span class="s1">secondary </span><span class="s2">= </span><span class="s1">TealSecondary</span><span class="s2">,</span>
+    <span class="s1">onSecondary </span><span class="s2">= </span><span class="s1">White</span><span class="s2">,</span>
+    <span class="s1">secondaryContainer </span><span class="s2">= </span><span class="s1">TealSecondary</span><span class="s2">.</span><span class="s1">copy</span><span class="s2">(</span><span class="s1">alpha </span><span class="s2">= </span><span class="s3">0.2f</span><span class="s2">),</span>
+    <span class="s1">onSecondaryContainer </span><span class="s2">= </span><span class="s1">TealSecondary</span><span class="s2">,</span>
+    
+    <span class="s1">tertiary </span><span class="s2">= </span><span class="s1">OrangeAccent</span><span class="s2">,</span>
+    <span class="s1">onTertiary </span><span class="s2">= </span><span class="s1">White</span><span class="s2">,</span>
+    
+    <span class="s1">background </span><span class="s2">= </span><span class="s1">BackgroundLight</span><span class="s2">,</span>
+    <span class="s1">onBackground </span><span class="s2">= </span><span class="s1">TextPrimary</span><span class="s2">,</span>
+    
+    <span class="s1">surface </span><span class="s2">= </span><span class="s1">SurfaceLight</span><span class="s2">,</span>
+    <span class="s1">onSurface </span><span class="s2">= </span><span class="s1">TextPrimary</span><span class="s2">,</span>
+    <span class="s1">surfaceVariant </span><span class="s2">= </span><span class="s1">LightGray</span><span class="s2">,</span>
+    <span class="s1">onSurfaceVariant </span><span class="s2">= </span><span class="s1">TextSecondary</span><span class="s2">,</span>
+    
+    <span class="s1">error </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFFDC2626</span><span class="s2">),</span>
+    <span class="s1">onError </span><span class="s2">= </span><span class="s1">White</span><span class="s2">,</span>
+    
+    <span class="s1">outline </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFFD1D5DB</span><span class="s2">),</span>
+    <span class="s1">outlineVariant </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFFE5E7EB</span><span class="s2">)</span>
+<span class="s2">)</span>
+
+<span class="s1">private </span><span class="s0">val </span><span class="s1">DarkColorScheme </span><span class="s2">= </span><span class="s1">darkColorScheme</span><span class="s2">(</span>
+    <span class="s1">primary </span><span class="s2">= </span><span class="s1">AmberLight</span><span class="s2">,</span>
+    <span class="s1">onPrimary </span><span class="s2">= </span><span class="s1">AmberDark</span><span class="s2">,</span>
+    <span class="s1">primaryContainer </span><span class="s2">= </span><span class="s1">AmberDark</span><span class="s2">,</span>
+    <span class="s1">onPrimaryContainer </span><span class="s2">= </span><span class="s1">AmberLight</span><span class="s2">,</span>
+    
+    <span class="s1">secondary </span><span class="s2">= </span><span class="s1">TealSecondary</span><span class="s2">,</span>
+    <span class="s1">onSecondary </span><span class="s2">= </span><span class="s1">SlateGray</span><span class="s2">,</span>
+    
+    <span class="s1">background </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFF111827</span><span class="s2">),</span>
+    <span class="s1">onBackground </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFFF9FAFB</span><span class="s2">),</span>
+    
+    <span class="s1">surface </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFF1F2937</span><span class="s2">),</span>
+    <span class="s1">onSurface </span><span class="s2">= </span><span class="s1">Color</span><span class="s2">(</span><span class="s3">0xFFF9FAFB</span><span class="s2">)</span>
+<span class="s2">)</span>
+
+<span class="s1">@Composable</span>
+<span class="s0">fun </span><span class="s1">TvetHubTheme</span><span class="s2">(</span>
+    <span class="s1">darkTheme: Boolean </span><span class="s2">= </span><span class="s1">isSystemInDarkTheme</span><span class="s2">(),</span>
+    <span class="s1">content: @Composable </span><span class="s2">() -&gt; </span><span class="s1">Unit</span>
+<span class="s2">) {</span>
+    <span class="s0">val </span><span class="s1">colorScheme </span><span class="s2">= </span><span class="s0">if </span><span class="s2">(</span><span class="s1">darkTheme</span><span class="s2">) </span><span class="s1">DarkColorScheme </span><span class="s0">else </span><span class="s1">LightColorScheme</span>
+    
+    <span class="s0">val </span><span class="s1">view </span><span class="s2">= </span><span class="s1">LocalView</span><span class="s2">.</span><span class="s1">current</span>
+    <span class="s0">if </span><span class="s2">(!</span><span class="s1">view</span><span class="s2">.</span><span class="s1">isInEditMode</span><span class="s2">) {</span>
+        <span class="s1">SideEffect </span><span class="s2">{</span>
+            <span class="s0">val </span><span class="s1">window </span><span class="s2">= (</span><span class="s1">view</span><span class="s2">.</span><span class="s1">context </span><span class="s0">as </span><span class="s1">Activity</span><span class="s2">).</span><span class="s1">window</span>
+            <span class="s1">window</span><span class="s2">.</span><span class="s1">statusBarColor </span><span class="s2">= </span><span class="s1">colorScheme</span><span class="s2">.</span><span class="s1">primary</span><span class="s2">.</span><span class="s1">toArgb</span><span class="s2">()</span>
+            <span class="s1">WindowCompat</span><span class="s2">.</span><span class="s1">getInsetsController</span><span class="s2">(</span><span class="s1">window</span><span class="s2">, </span><span class="s1">view</span><span class="s2">).</span><span class="s1">isAppearanceLightStatusBars </span><span class="s2">= </span><span class="s0">false</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s1">MaterialTheme</span><span class="s2">(</span>
+        <span class="s1">colorScheme </span><span class="s2">= </span><span class="s1">colorScheme</span><span class="s2">,</span>
+        <span class="s1">typography </span><span class="s2">= </span><span class="s1">Typography</span><span class="s2">,</span>
+        <span class="s1">content </span><span class="s2">= </span><span class="s1">content</span>
+    <span class="s2">)</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

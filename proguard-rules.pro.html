@@ -1,0 +1,53 @@
+<html>
+<head>
+<title>proguard-rules.pro</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+proguard-rules.pro</font>
+</center></td></tr></table>
+<pre><span class="s0"># Add project specific ProGuard rules here.</span>
+<span class="s0"># By default, the flags in this file are appended to flags specified</span>
+<span class="s0"># in ${sdk.dir}/tools/proguard/proguard-android.txt</span>
+
+<span class="s0"># Uncomment this to preserve the line number information for</span>
+<span class="s0"># debugging stack traces.</span>
+<span class="s0">#-keepattributes SourceFile,LineNumberTable</span>
+
+<span class="s0"># If you keep the line number information, uncomment this to</span>
+<span class="s0"># hide the original source file name.</span>
+<span class="s0">#-renamesourcefileattribute SourceFile</span>
+
+<span class="s0"># Supabase</span>
+<span class="s1">-keep class </span><span class="s2">io</span><span class="s1">.</span><span class="s2">github</span><span class="s1">.</span><span class="s2">jan</span><span class="s1">.</span><span class="s2">supabase</span><span class="s1">.** </span><span class="s2">{ </span><span class="s1">*</span><span class="s2">; }</span>
+<span class="s1">-keep class </span><span class="s2">io</span><span class="s1">.</span><span class="s2">ktor</span><span class="s1">.** </span><span class="s2">{ </span><span class="s1">*</span><span class="s2">; }</span>
+
+<span class="s0"># Kotlinx Serialization</span>
+<span class="s1">-keepattributes </span><span class="s3">*Annotation*</span><span class="s2">, </span><span class="s3">InnerClasses</span>
+<span class="s1">-dontnote </span><span class="s2">kotlinx</span><span class="s1">.</span><span class="s2">serialization</span><span class="s1">.</span><span class="s2">AnnotationsKt</span>
+<span class="s1">-keepclassmembers class </span><span class="s2">kotlinx</span><span class="s1">.</span><span class="s2">serialization</span><span class="s1">.</span><span class="s2">json</span><span class="s1">.** </span><span class="s2">{</span>
+    <span class="s1">*** </span><span class="s2">Companion;</span>
+<span class="s2">}</span>
+<span class="s1">-keepclasseswithmembers class </span><span class="s2">kotlinx</span><span class="s1">.</span><span class="s2">serialization</span><span class="s1">.</span><span class="s2">json</span><span class="s1">.** </span><span class="s2">{</span>
+    <span class="s2">kotlinx</span><span class="s1">.</span><span class="s2">serialization</span><span class="s1">.</span><span class="s2">KSerializer serializer(</span><span class="s1">...</span><span class="s2">);</span>
+<span class="s2">}</span>
+
+<span class="s1">-keep</span><span class="s2">,</span><span class="s1">includedescriptorclasses class </span><span class="s2">com</span><span class="s1">.</span><span class="s2">tvethub</span><span class="s1">.</span><span class="s2">android</span><span class="s1">.</span><span class="s2">**$$serializer { </span><span class="s1">*</span><span class="s2">; }</span>
+<span class="s1">-keepclassmembers class </span><span class="s2">com</span><span class="s1">.</span><span class="s2">tvethub</span><span class="s1">.</span><span class="s2">android</span><span class="s1">.** </span><span class="s2">{</span>
+    <span class="s1">*** </span><span class="s2">Companion;</span>
+<span class="s2">}</span>
+<span class="s1">-keepclasseswithmembers class </span><span class="s2">com</span><span class="s1">.</span><span class="s2">tvethub</span><span class="s1">.</span><span class="s2">android</span><span class="s1">.** </span><span class="s2">{</span>
+    <span class="s2">kotlinx</span><span class="s1">.</span><span class="s2">serialization</span><span class="s1">.</span><span class="s2">KSerializer serializer(</span><span class="s1">...</span><span class="s2">);</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

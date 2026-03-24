@@ -1,0 +1,100 @@
+<html>
+<head>
+<title>Models.kt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Models.kt</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com</span><span class="s2">.</span><span class="s1">tvethub</span><span class="s2">.</span><span class="s1">android</span><span class="s2">.</span><span class="s1">data</span><span class="s2">.</span><span class="s1">model</span>
+
+<span class="s1">import android</span><span class="s2">.</span><span class="s1">os</span><span class="s2">.</span><span class="s1">Parcelable</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">parcelize</span><span class="s2">.</span><span class="s1">Parcelize</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">serialization</span><span class="s2">.</span><span class="s1">SerialName</span>
+<span class="s1">import kotlinx</span><span class="s2">.</span><span class="s1">serialization</span><span class="s2">.</span><span class="s1">Serializable</span>
+
+<span class="s1">@Parcelize</span>
+<span class="s1">@Serializable</span>
+<span class="s1">data </span><span class="s0">class </span><span class="s1">Department</span><span class="s2">(</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">id: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;name&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">name: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;description&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">description: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;icon&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">icon: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;order_index&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">orderIndex: Int </span><span class="s2">= </span><span class="s4">0</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;created_at&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">createdAt: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span>
+<span class="s2">) </span><span class="s1">: Parcelable</span>
+
+<span class="s1">@Parcelize</span>
+<span class="s1">@Serializable</span>
+<span class="s1">data </span><span class="s0">class </span><span class="s1">Course</span><span class="s2">(</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">id: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;department_id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">departmentId: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;title&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">title: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;description&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">description: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;level&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">level: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;created_at&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">createdAt: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span>
+<span class="s2">) </span><span class="s1">: Parcelable</span>
+
+<span class="s1">@Parcelize</span>
+<span class="s1">@Serializable</span>
+<span class="s1">data </span><span class="s0">class </span><span class="s1">Resource</span><span class="s2">(</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">id: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;course_id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">courseId: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;title&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">title: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;type&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">type: ResourceType</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;content_url&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">contentUrl: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;created_at&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">createdAt: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span>
+<span class="s2">) </span><span class="s1">: Parcelable</span>
+
+<span class="s1">@Serializable</span>
+<span class="s1">enum </span><span class="s0">class </span><span class="s1">ResourceType </span><span class="s2">{</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;past_papers&quot;</span><span class="s2">) </span><span class="s1">PAST_PAPERS</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;study_guides&quot;</span><span class="s2">) </span><span class="s1">STUDY_GUIDES</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;tutorials&quot;</span><span class="s2">) </span><span class="s1">TUTORIALS</span>
+<span class="s2">}</span>
+
+<span class="s1">@Parcelize</span>
+<span class="s1">@Serializable</span>
+<span class="s1">data </span><span class="s0">class </span><span class="s1">SavedCourse</span><span class="s2">(</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">id: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;user_id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">userId: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;course_id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">courseId: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;created_at&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">createdAt: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span>
+<span class="s2">) </span><span class="s1">: Parcelable</span>
+
+<span class="s1">@Parcelize</span>
+<span class="s1">@Serializable</span>
+<span class="s1">data </span><span class="s0">class </span><span class="s1">UserProfile</span><span class="s2">(</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;id&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">id: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;email&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">email: String</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;full_name&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">fullName: String? </span><span class="s2">= </span><span class="s0">null</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;created_at&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">createdAt: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">,</span>
+    <span class="s1">@SerialName</span><span class="s2">(</span><span class="s3">&quot;updated_at&quot;</span><span class="s2">) </span><span class="s0">val </span><span class="s1">updatedAt: String </span><span class="s2">= </span><span class="s3">&quot;&quot;</span>
+<span class="s2">) </span><span class="s1">: Parcelable</span>
+
+<span class="s1">data </span><span class="s0">class </span><span class="s1">KnecLevel</span><span class="s2">(</span>
+    <span class="s0">val </span><span class="s1">level: Int</span><span class="s2">,</span>
+    <span class="s0">val </span><span class="s1">title: String</span>
+<span class="s2">) {</span>
+    <span class="s1">companion </span><span class="s0">object </span><span class="s2">{</span>
+        <span class="s0">val </span><span class="s1">levels </span><span class="s2">= </span><span class="s1">listOf</span><span class="s2">(</span>
+            <span class="s1">KnecLevel</span><span class="s2">(</span><span class="s4">3</span><span class="s2">, </span><span class="s3">&quot;KNEC LEVEL 3&quot;</span><span class="s2">),</span>
+            <span class="s1">KnecLevel</span><span class="s2">(</span><span class="s4">4</span><span class="s2">, </span><span class="s3">&quot;KNEC LEVEL 4&quot;</span><span class="s2">),</span>
+            <span class="s1">KnecLevel</span><span class="s2">(</span><span class="s4">5</span><span class="s2">, </span><span class="s3">&quot;KNEC LEVEL 5&quot;</span><span class="s2">),</span>
+            <span class="s1">KnecLevel</span><span class="s2">(</span><span class="s4">6</span><span class="s2">, </span><span class="s3">&quot;KNEC LEVEL 6&quot;</span><span class="s2">)</span>
+        <span class="s2">)</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
